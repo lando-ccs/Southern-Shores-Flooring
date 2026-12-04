@@ -670,12 +670,118 @@ h2 {
 /* Scroll reveal: hidden only once JavaScript has switched it on */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(24px);
   transition:
-    opacity 500ms var(--ease-out) var(--reveal-delay, 0ms),
-    transform 500ms var(--ease-out) var(--reveal-delay, 0ms);
+    opacity 650ms var(--ease-out) var(--reveal-delay, 0ms),
+    transform 650ms var(--ease-out) var(--reveal-delay, 0ms);
 }
 .js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* Photos "settle" as they scroll in: start a touch zoomed, ease back to normal.
+   Uses the separate `scale` property so it doesn't fight the hover zoom. */
+.js [data-reveal] .frame img,
+.js [data-reveal].frame img,
+.js .ba-slider[data-reveal] .ba-img {
+  scale: 1.06;
+  transition: scale 1200ms var(--ease-out) var(--reveal-delay, 0ms), transform 600ms var(--ease-out);
+}
+.js [data-reveal].is-visible .frame img,
+.js [data-reveal].is-visible.frame img,
+.js .ba-slider.is-visible .ba-img { scale: 1; }
+
+@keyframes settle {
+  from { scale: 1.06; }
+  to   { scale: 1; }
+}
+.js .hero-img { animation: settle 1400ms var(--ease-out) 400ms both; }
+
+/* Section headings: the small label comes in just before the big heading */
+.js .section-head[data-reveal] > *,
+.js .section-head[data-reveal] .section-head > * {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+}
+.js .section-head[data-reveal] > :nth-child(2),
+.js .section-head[data-reveal] .section-head > :nth-child(2) { transition-delay: 90ms; }
+.js .section-head[data-reveal].is-visible > *,
+.js .section-head[data-reveal].is-visible .section-head > * { opacity: 1; transform: none; }
+
+/* ---------- Hover (mouse and trackpad only) ---------- */
+
+/* Cards lift a little and a soft shadow fades in under them */
+.service-card, .feature-card, .pain-item, .step { position: relative; }
+.service-card::after,
+.feature-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 14px 34px rgba(15, 47, 66, 0.10);
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out);
+  pointer-events: none;
+}
+.service-card, .feature-card { isolation: isolate; }
+
+/* The navy line above each step draws across on hover */
+.step::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--navy);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 450ms var(--ease-out);
+}
+
+/* Nav links get an underline that slides in */
+.nav-links a { position: relative; }
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  /* `translate` (not transform) so it stacks with the scroll-in movement */
+  .service-card, .feature-card,
+  .js .service-card[data-reveal], .js .feature-card[data-reveal] {
+    transition:
+      opacity 650ms var(--ease-out) var(--reveal-delay, 0ms),
+      transform 650ms var(--ease-out) var(--reveal-delay, 0ms),
+      translate 300ms var(--ease-out);
+  }
+  .service-card:hover, .feature-card:hover { translate: 0 -4px; }
+  .service-card:hover::after, .feature-card:hover::after { opacity: 1; }
+
+  .service-card svg, .icon-tile { transition: transform 300ms var(--ease-out); }
+  .service-card:hover svg { transform: translateY(-2px) scale(1.08); }
+  .pain-item:hover .icon-tile { transform: translateY(-3px) rotate(-4deg); }
+
+  .step:hover::before { transform: scaleX(1); }
+  .step:hover .step-num { transform: translateX(3px); }
+  .step-num { display: inline-block; align-self: flex-start; transition: transform 300ms var(--ease-out); }
+
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .work-item figcaption { transition: transform 300ms var(--ease-out); }
+  .work-item:hover figcaption { transform: translateX(3px); }
+
+  .ba-knob { transition: transform 200ms var(--ease-out); }
+  .ba-slider:hover .ba-knob { transform: scale(1.08); }
+}
 
 /* Reduced motion: no movement at all, everything shown right away */
 @media (prefers-reduced-motion: reduce) {
@@ -689,6 +795,16 @@ h2 {
   .btn, .btn::after, .site-header::after, .ba-tag { transition: none; }
   .btn:hover { transform: none; }
   .zoom img { transition: none !important; transform: none !important; }
+
+  /* new hover + scroll extras off too */
+  .js .section-head[data-reveal] > *,
+  .js .section-head[data-reveal] .section-head > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .js [data-reveal] .frame img, .js [data-reveal].frame img, .js .ba-img, .js .hero-img {
+    scale: 1 !important; animation: none !important; transition: none !important;
+  }
+  .service-card, .feature-card, .service-card svg, .icon-tile, .step-num,
+  .work-item figcaption, .ba-knob { transition: none !important; translate: none !important; transform: none !important; }
+  .step::before, .nav-links a::after { transition: none !important; }
 }
 
 /* ==========================================================
