@@ -6,7 +6,7 @@
 <title>Southern Shores Flooring Company | LVP, Tile &amp; Flooring in Myrtle Beach</title>
 <meta name="description" content="LVP, tile, laminate and glue-down wood floors installed in Myrtle Beach and the Grand Strand. One installer from tear-out to trim. Free estimates.">
 <link rel="canonical" href="https://southernshoresflooring.com/">
-<meta name="theme-color" content="#0F4A6B">
+<meta name="theme-color" content="#FBF9F5">
 
 <!-- Share previews (Facebook, iMessage, X, etc.) -->
 <meta property="og:type" content="website">
@@ -33,7 +33,18 @@
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Animations only switch on once JavaScript runs, so nothing stays hidden if it fails -->
+<script>
+  (function (root) {
+    root.classList.add('js');
+    // Safety net: if script.js never runs, show everything after 3 seconds
+    setTimeout(function () {
+      if (!root.classList.contains('motion-ready')) root.classList.remove('js');
+    }, 3000);
+  })(document.documentElement);
+</script>
 
 <link rel="preload" as="image" href="images/hero-lvp-living-lg.webp" imagesrcset="images/hero-lvp-living-sm.webp 800w, images/hero-lvp-living-lg.webp 1179w" imagesizes="(min-width: 1000px) 540px, 100vw">
 <link rel="stylesheet" href="styles.css">
@@ -65,18 +76,18 @@
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <div class="container">
+  <div class="container header-inner">
     <a class="logo" href="#top">
-      <img src="images/logo-header.webp" width="372" height="200" alt="Southern Shores Flooring Company, home">
+      <img src="images/logo-header.webp" width="336" height="180" alt="Southern Shores Flooring Company, home">
     </a>
     <nav class="site-nav" aria-label="Main">
       <ul class="nav-links">
         <li><a href="#services">Services</a></li>
-        <li><a href="#process">How it works</a></li>
-        <li><a href="#work">Our work</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="tel:+18437429776">843-742-9776</a></li>
       </ul>
-      <a class="btn btn-primary btn-nav" href="#contact">Free estimate</a>
+      <a class="btn btn-navy btn-nav" href="#contact">Get an estimate</a>
     </nav>
   </div>
 </header>
@@ -85,158 +96,205 @@
 
   <!-- HERO -->
   <section id="top" class="hero">
-    <div class="container">
+    <div class="container hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow">Because every step matters</p>
-        <h1>New floors, done right. Without the headache.</h1>
-        <p class="hero-lead">LVP, laminate, tile and glue-down wood for homes and rentals along the Grand Strand. We tear out the old, fix what's underneath, install the new, and finish the trim, so you get one crew and one clean result.</p>
-        <div class="hero-actions">
+        <p class="pill" data-hero><span class="pill-dot" aria-hidden="true"></span>Because every step matters</p>
+        <h1 data-hero>New floors, done right. Without the headache.</h1>
+        <p class="hero-lead" data-hero>LVP, laminate, tile and glue-down wood for homes and rentals along the Grand Strand. We tear out the old, fix what's underneath, install the new and finish the trim. One crew, one clean result.</p>
+        <div class="hero-actions" data-hero>
           <a class="btn btn-primary btn-lg" href="#contact">Get a free estimate</a>
           <a class="btn btn-outline btn-lg" href="tel:+18437429776">Call or text 843-742-9776</a>
         </div>
+        <ul class="checks" data-hero>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Free estimates</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Written quotes</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Trim included</li>
+        </ul>
       </div>
-      <img class="hero-img"
-           src="images/hero-lvp-living-lg.webp"
-           srcset="images/hero-lvp-living-sm.webp 800w, images/hero-lvp-living-lg.webp 1179w"
-           sizes="(min-width: 1000px) 540px, 100vw"
-           width="1179" height="1557"
-           fetchpriority="high"
-           alt="Living room with new light oak LVP flooring">
+      <div class="hero-media" data-hero>
+        <div class="frame hero-frame zoom">
+        <img class="hero-img"
+             src="images/hero-lvp-living-lg.webp"
+             srcset="images/hero-lvp-living-sm.webp 800w, images/hero-lvp-living-lg.webp 1179w"
+             sizes="(min-width: 1000px) 540px, 100vw"
+             width="1179" height="1557"
+             fetchpriority="high"
+             alt="Living room with new light oak LVP flooring">
+        </div>
+        <p class="photo-card"><strong>Waterproof LVP</strong>Living room, Grand Strand</p>
+      </div>
     </div>
   </section>
 
   <!-- PAIN POINTS -->
   <section class="pain" aria-labelledby="pain-title">
-    <div class="container stack">
-      <h2 id="pain-title">Floor problems we fix</h2>
-      <div class="card-grid">
-        <div class="pain-card">
-          <h3>Carpet full of sand</h3>
-          <p>Beach life is hard on carpet. Hard floors sweep clean in a minute.</p>
+    <div class="container">
+      <div class="pain-inner">
+        <div class="section-head" data-reveal>
+          <p class="label">Floor problems we fix</p>
+          <h2 id="pain-title">Coastal living is hard on floors.</h2>
         </div>
-        <div class="pain-card">
-          <h3>Peeling, warped or stained</h3>
-          <p>Humidity and spills wreck cheap floors. Waterproof LVP holds up to coastal living.</p>
-        </div>
-        <div class="pain-card">
-          <h3>Cracked, dated tile</h3>
-          <p>Bathrooms and kitchens that look stuck in another decade, refreshed floor to backsplash.</p>
-        </div>
-        <div class="pain-card">
-          <h3>Rental turnover on a clock</h3>
-          <p>Tight window between guests or tenants? We schedule around it and leave it ready.</p>
+        <div class="pain-grid" data-reveal-group>
+          <div class="pain-item" data-reveal>
+            <span class="icon-tile icon-tile--sand" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+            <h3>Carpet full of sand</h3>
+            <p>Beach life grinds into carpet. Hard floors sweep clean in a minute.</p>
+          </div>
+          <div class="pain-item" data-reveal>
+            <span class="icon-tile icon-tile--aqua" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>
+            <h3>Peeling, warped, stained</h3>
+            <p>Humidity and spills wreck cheap floors. Waterproof LVP holds up.</p>
+          </div>
+          <div class="pain-item" data-reveal>
+            <span class="icon-tile icon-tile--sand" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg></span>
+            <h3>Cracked, dated tile</h3>
+            <p>Bathrooms and kitchens stuck in another decade, refreshed floor to backsplash.</p>
+          </div>
+          <div class="pain-item" data-reveal>
+            <span class="icon-tile icon-tile--aqua" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <h3>Rental turnover on a clock</h3>
+            <p>Tight window between guests or tenants? We schedule around it.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- SERVICES -->
-  <section id="services" class="services" aria-labelledby="services-title">
-    <div class="container stack">
-      <div class="section-head">
-        <h2 id="services-title" class="section-title">What we install</h2>
+  <section id="services" class="band" aria-labelledby="services-title">
+    <div class="container section">
+      <div class="section-head section-head--split" data-reveal>
+        <div class="section-head">
+          <p class="label">Services</p>
+          <h2 id="services-title">What we install</h2>
+        </div>
         <p class="section-intro">Pick the floor. We handle everything from removal to the last piece of trim.</p>
       </div>
       <div class="services-layout">
-        <div class="feature-card">
-          <p class="tag">Most popular</p>
-          <h3>Luxury vinyl plank (LVP)</h3>
-          <p>Looks like wood, shrugs off water, sand and pets. The go-to for beach homes, condos and rentals because it's tough, quiet underfoot and easy to keep clean.</p>
-          <img src="images/lvp-closeup.webp" width="900" height="929" loading="lazy" decoding="async"
-               alt="Close-up of warm wood-look LVP installed along a wall">
+        <div class="feature-card" data-reveal>
+          <div class="frame zoom">
+            <img src="images/lvp-closeup.webp" width="900" height="929" loading="lazy" decoding="async"
+                 alt="Close-up of warm wood-look LVP installed along a wall">
+          </div>
+          <div class="feature-body">
+            <div class="feature-title">
+              <h3>Luxury vinyl plank</h3>
+              <span class="tag">Most popular</span>
+            </div>
+            <p>Looks like wood, shrugs off water, sand and pets. The go-to for beach homes, condos and rentals: tough, quiet underfoot and easy to clean.</p>
+          </div>
         </div>
-        <div class="mini-grid">
-          <div class="mini-card">
+        <div class="service-grid" data-reveal-group>
+          <div class="service-card" data-reveal>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v5M15 9v5M9 14v6"/></svg>
             <h3>Laminate</h3>
-            <p>A wood look on a tighter budget, with a hard surface that resists scratches.</p>
+            <p>A wood look on a tighter budget, with a scratch-resistant surface.</p>
           </div>
-          <div class="mini-card">
+          <div class="service-card" data-reveal>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M6 16l2-12M12 16V4M18 16l-2-12"/></svg>
             <h3>Glue-down wood</h3>
-            <p>Real wood bonded right to the slab. Solid feel, no hollow sound.</p>
+            <p>Real wood bonded to the slab. Solid feel, no hollow sound.</p>
           </div>
-          <div class="mini-card">
+          <div class="service-card" data-reveal>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
             <h3>Tile</h3>
-            <p>Floors, bathrooms, shower walls and kitchen backsplashes, set flat and grouted clean.</p>
+            <p>Floors, bathrooms, shower walls and backsplashes, set flat and grouted clean.</p>
           </div>
-          <div class="mini-card">
+          <div class="service-card" data-reveal>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20h18M3 16h18M7 16V8h10v8"/></svg>
             <h3>Trim that finishes it</h3>
-            <p>Baseboards, quarter round, transitions and stair nosing, done as part of your floor job. No second contractor.</p>
+            <p>Baseboards, quarter round, transitions and stair nosing, part of your floor job.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
-  <section id="process" class="process" aria-labelledby="process-title">
-    <div class="container stack">
-      <h2 id="process-title" class="section-title">How it works</h2>
-      <ol class="steps">
-        <li class="step">
-          <span class="step-num" aria-hidden="true">1</span>
+  <!-- PROCESS -->
+  <section id="process" aria-labelledby="process-title">
+    <div class="container section">
+      <div class="section-head" data-reveal>
+        <p class="label">Process</p>
+        <h2 id="process-title">How it works</h2>
+      </div>
+      <ol class="steps" data-reveal-group>
+        <li class="step" data-reveal>
+          <span class="step-num" aria-hidden="true">01</span>
           <h3>Free estimate</h3>
-          <p>We come out, measure, check the subfloor and talk through options that fit your space and budget.</p>
+          <p>We measure, check the subfloor and talk through options that fit your space and budget.</p>
         </li>
-        <li class="step">
-          <span class="step-num" aria-hidden="true">2</span>
+        <li class="step" data-reveal>
+          <span class="step-num" aria-hidden="true">02</span>
           <h3>Clear written quote</h3>
-          <p>Removal, prep, install and trim all spelled out. You know the price before we start.</p>
+          <p>Removal, prep, install and trim, all spelled out. You know the price before we start.</p>
         </li>
-        <li class="step">
-          <span class="step-num" aria-hidden="true">3</span>
+        <li class="step" data-reveal>
+          <span class="step-num" aria-hidden="true">03</span>
           <h3>Prep done right</h3>
-          <p>Old flooring out, subfloor leveled. It's the part you never see and the reason a floor lasts.</p>
+          <p>Old flooring out, subfloor leveled. The part you never see, and the reason a floor lasts.</p>
         </li>
-        <li class="step">
-          <span class="step-num" aria-hidden="true">4</span>
+        <li class="step" data-reveal>
+          <span class="step-num" aria-hidden="true">04</span>
           <h3>Install, trim, clean up</h3>
-          <p>We install, finish the trim, haul off the debris and walk the job with you before we call it done.</p>
+          <p>We install, finish the trim, haul off debris and walk the job with you before we call it done.</p>
         </li>
       </ol>
     </div>
   </section>
 
   <!-- RECENT WORK -->
-  <section id="work" class="work" aria-labelledby="work-title">
-    <div class="container stack">
-      <h2 id="work-title" class="section-title">Recent work</h2>
-      <div class="before-after">
-        <figure class="ba">
-          <img src="images/before-carpet-lg.webp"
+  <section id="work" class="band" aria-labelledby="work-title">
+    <div class="container section section--tight">
+      <div class="section-head" data-reveal>
+        <p class="label">Recent work</p>
+        <h2 id="work-title">Same room. New floor.</h2>
+      </div>
+
+      <!-- Drag-to-compare: the "before" photo sits on top and is cut off at the handle -->
+      <figure class="ba-slider" data-reveal style="--pos: 50%">
+        <img class="ba-img ba-img--after"
+             src="images/after-lvp-lg.webp"
+             srcset="images/after-lvp-sm.webp 800w, images/after-lvp-lg.webp 1200w"
+             sizes="(min-width: 1200px) 1112px, 100vw"
+             width="1200" height="1600" loading="lazy" decoding="async"
+             alt="After: same bedroom with new LVP flooring">
+        <div class="ba-before">
+          <img class="ba-img ba-img--before"
+               src="images/before-carpet-lg.webp"
                srcset="images/before-carpet-sm.webp 800w, images/before-carpet-lg.webp 1600w"
-               sizes="(min-width: 1000px) 570px, 100vw"
+               sizes="(min-width: 1200px) 1112px, 100vw"
                width="1600" height="1200" loading="lazy" decoding="async"
                alt="Before: stained, worn carpet in a bedroom">
-          <figcaption>Before</figcaption>
-        </figure>
-        <figure class="ba ba--after">
-          <img src="images/after-lvp-lg.webp"
-               srcset="images/after-lvp-sm.webp 800w, images/after-lvp-lg.webp 1200w"
-               sizes="(min-width: 1000px) 570px, 100vw"
-               width="1200" height="1600" loading="lazy" decoding="async"
-               alt="After: same bedroom with new LVP flooring">
-          <figcaption>After: LVP</figcaption>
-        </figure>
-      </div>
-      <div class="work-grid">
-        <figure class="work-item">
-          <img src="images/bath-tile-shower.webp" width="576" height="576" loading="lazy" decoding="async"
-               alt="Bathroom with marble-look tile floor and tiled glass shower">
+        </div>
+        <span class="ba-tag ba-tag--before" aria-hidden="true">Before</span>
+        <span class="ba-tag ba-tag--after" aria-hidden="true">After · LVP</span>
+        <div class="ba-handle" role="slider" tabindex="0"
+             aria-label="Before and after comparison. Use the arrow keys to slide."
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Showing half before, half after">
+          <span class="ba-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        </div>
+        <figcaption class="visually-hidden">Before and after: stained bedroom carpet replaced with LVP flooring.</figcaption>
+      </figure>
+
+      <div class="work-grid" data-reveal-group>
+        <figure class="work-item" data-reveal>
+          <div class="frame zoom"><img src="images/bath-tile-shower.webp" width="576" height="576" loading="lazy" decoding="async"
+               alt="Bathroom with marble-look tile floor and tiled glass shower"></div>
           <figcaption>Bathroom floor + shower tile</figcaption>
         </figure>
-        <figure class="work-item">
-          <img src="images/lvp-bedroom-gray.webp" width="900" height="1159" loading="lazy" decoding="async"
-               alt="Bedroom with gray LVP flooring and new baseboards">
+        <figure class="work-item" data-reveal>
+          <div class="frame zoom"><img src="images/lvp-bedroom-gray.webp" width="900" height="1159" loading="lazy" decoding="async"
+               alt="Bedroom with gray LVP flooring and new baseboards"></div>
           <figcaption>Gray LVP bedroom</figcaption>
         </figure>
-        <figure class="work-item">
-          <img src="images/bath-tile-floor.webp" width="765" height="1020" loading="lazy" decoding="async"
-               alt="Bathroom with large dark tile floor">
+        <figure class="work-item" data-reveal>
+          <div class="frame zoom"><img src="images/bath-tile-floor.webp" width="765" height="1020" loading="lazy" decoding="async"
+               alt="Bathroom with large dark tile floor"></div>
           <figcaption>Large-format bathroom tile</figcaption>
         </figure>
-        <figure class="work-item">
-          <img src="images/bath-marble-tile.webp" width="765" height="1020" loading="lazy" decoding="async"
-               alt="Primary bath with marble-look porcelain tile floor">
+        <figure class="work-item" data-reveal>
+          <div class="frame zoom"><img src="images/bath-marble-tile.webp" width="765" height="1020" loading="lazy" decoding="async"
+               alt="Primary bath with marble-look porcelain tile floor"></div>
           <figcaption>Marble-look tile</figcaption>
         </figure>
       </div>
@@ -245,16 +303,18 @@
 
   <!-- ABOUT -->
   <section class="about" aria-labelledby="about-title">
-    <div class="container">
-      <img class="about-img"
-           src="images/shower-tile-progress-lg.webp"
-           srcset="images/shower-tile-progress-sm.webp 800w, images/shower-tile-progress-lg.webp 1200w"
-           sizes="(min-width: 1000px) 480px, 100vw"
-           width="1200" height="900" loading="lazy" decoding="async"
-           alt="Shower wall tile going up over waterproofing">
-      <div class="about-copy">
-        <h2 id="about-title">You talk to the guy who installs your floor</h2>
-        <p>Southern Shores is a local, installer-owned company. The person who quotes your job is the person on his knees laying it, so nothing gets lost between the sales pitch and the work.</p>
+    <div class="container section about-inner">
+      <div class="about-media frame zoom" data-reveal>
+        <img src="images/shower-tile-progress-lg.webp"
+             srcset="images/shower-tile-progress-sm.webp 800w, images/shower-tile-progress-lg.webp 1200w"
+             sizes="(min-width: 1000px) 480px, 100vw"
+             width="1200" height="900" loading="lazy" decoding="async"
+             alt="Shower wall tile going up over waterproofing">
+      </div>
+      <div class="about-copy" data-reveal>
+        <p class="label">About</p>
+        <h2 id="about-title">You talk to the guy who installs your floor.</h2>
+        <p>Southern Shores is local and installer-owned. The person who quotes your job is the person laying it, so nothing gets lost between the pitch and the work.</p>
         <p>We show up when we say, keep your home clean while we work, and don't leave until every transition and baseboard is right.</p>
       </div>
     </div>
@@ -263,62 +323,64 @@
   <!-- CONTACT -->
   <section id="contact" class="contact" aria-labelledby="contact-title">
     <div class="container">
-      <div class="contact-copy">
-        <h2 id="contact-title" class="section-title">Get your free estimate</h2>
-        <p class="contact-lead">Tell us about the space and we'll get back to you within one business day.</p>
-        <address class="contact-details">
-          <p><span class="label">Call / text:</span> <a href="tel:+18437429776">843-742-9776</a></p>
-          <p><span class="label">Email:</span> <a href="mailto:orlando@southernshoresflooring.com">orlando@southernshoresflooring.com</a></p>
-          <p><span class="label">Serving:</span> Myrtle Beach &amp; the Grand Strand</p>
-        </address>
-      </div>
+      <div class="contact-card" data-reveal>
+        <div class="contact-copy">
+          <h2 id="contact-title">Get your free estimate</h2>
+          <p class="contact-lead">Tell us about the space and we'll get back to you within one business day.</p>
+          <ul class="contact-details">
+            <li><a href="tel:+18437429776"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>843-742-9776</a></li>
+            <li><a href="mailto:orlando@southernshoresflooring.com"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span>orlando@<wbr>southernshoresflooring.com</span></a></li>
+            <li><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Myrtle Beach &amp; the Grand Strand</span></li>
+          </ul>
+        </div>
 
-      <div class="form-wrap">
-        <!-- Sends through Web3Forms (web3forms.com), which emails each request to Lando. -->
-        <form id="estimate-form" class="estimate-form" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="3945d237-a170-4b45-9e02-fccd36ddf016">
-          <input type="hidden" name="subject" value="New estimate request from the website">
-          <input type="hidden" name="from_name" value="Southern Shores website">
-          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-wrap">
+          <!-- Sends through Web3Forms (web3forms.com), which emails each request to Lando. -->
+          <form id="estimate-form" class="estimate-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="3945d237-a170-4b45-9e02-fccd36ddf016">
+            <input type="hidden" name="subject" value="New estimate request from the website">
+            <input type="hidden" name="from_name" value="Southern Shores website">
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-          <label class="field">
-            <span>Name <span class="req">(required)</span></span>
-            <input type="text" name="name" autocomplete="name" required>
-          </label>
-          <label class="field">
-            <span>Phone <span class="req">(required)</span></span>
-            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required
-                   pattern="\s*(\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}\s*"
-                   data-error="Please enter a 10-digit phone number, like 843-555-0123.">
-          </label>
-          <label class="field">
-            <span>Email <span class="req">(required)</span></span>
-            <input type="email" name="email" autocomplete="email" required
-                   pattern="\s*[^@\s]+@[^@\s]+\.[^@\s]{2,}\s*"
-                   data-error="Please enter an email address, like name@example.com.">
-          </label>
-          <label class="field">
-            Project type
-            <select name="project_type">
-              <option value="">Choose one</option>
-              <option>LVP</option>
-              <option>Laminate</option>
-              <option>Glue-down wood</option>
-              <option>Tile</option>
-              <option>Not sure yet</option>
-            </select>
-          </label>
-          <label class="field field--full">
-            Tell us about the space
-            <textarea name="message" rows="4"></textarea>
-          </label>
-          <p class="form-status" role="status" aria-live="polite"></p>
-          <button type="submit" class="btn-submit">Request my estimate</button>
-        </form>
+            <label class="field">
+              <span>Name <span class="req">(required)</span></span>
+              <input type="text" name="name" autocomplete="name" required>
+            </label>
+            <label class="field">
+              <span>Phone <span class="req">(required)</span></span>
+              <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required
+                     pattern="\s*(\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}\s*"
+                     data-error="Please enter a 10-digit phone number, like 843-555-0123.">
+            </label>
+            <label class="field">
+              <span>Email <span class="req">(required)</span></span>
+              <input type="email" name="email" autocomplete="email" required
+                     pattern="\s*[^@\s]+@[^@\s]+\.[^@\s]{2,}\s*"
+                     data-error="Please enter an email address, like name@example.com.">
+            </label>
+            <label class="field">
+              Project type
+              <select name="project_type">
+                <option value="">Choose one</option>
+                <option>LVP</option>
+                <option>Laminate</option>
+                <option>Glue-down wood</option>
+                <option>Tile</option>
+                <option>Not sure yet</option>
+              </select>
+            </label>
+            <label class="field field--full">
+              Tell us about the space
+              <textarea name="message" rows="4"></textarea>
+            </label>
+            <p class="form-status" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary btn-submit">Request my estimate</button>
+          </form>
 
-        <div id="form-thanks" class="form-thanks" tabindex="-1" hidden>
-          <h3>Thanks, we'll be in touch within one business day.</h3>
-          <p>Need us sooner? Call or text <a href="tel:+18437429776">843-742-9776</a>.</p>
+          <div id="form-thanks" class="form-thanks" tabindex="-1" hidden>
+            <h3>Thanks, we'll be in touch within one business day.</h3>
+            <p>Need us sooner? Call or text <a href="tel:+18437429776">843-742-9776</a>.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -327,7 +389,7 @@
 </main>
 
 <footer class="site-footer">
-  <div class="container">
+  <div class="container footer-inner">
     <p><span class="footer-name">Southern Shores Flooring Company LLC</span> · Because every step matters</p>
     <p>© 2026</p>
   </div>
