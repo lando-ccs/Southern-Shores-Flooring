@@ -388,10 +388,42 @@ h2 {
 .step p { font-size: 15px; }
 
 /* ---------- Before / after slider ---------- */
+.ba-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+
+/* Project tabs (only shown once JavaScript can switch them) */
+.ba-tabs {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.js .ba-tabs { display: flex; }
+.ba-tab {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 9px 16px;
+  min-height: 40px;
+  cursor: pointer;
+  transition: transform 150ms ease-out;
+}
+.ba-tab:hover { color: var(--ink); transform: translateY(-1px); }
+.ba-tab[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); }
+
+.ba-hint { font-size: 13px; color: var(--muted); }
+
+/* The frame takes the shape of the chosen photos (4:3 or 3:4), up to 600px tall.
+   Both photos in a pair have the same shape, so they crop the same way and line up. */
 .ba-slider {
   --pos: 50%;
+  --ratio: 4 / 3;
   position: relative;
-  height: 520px;
+  width: min(100%, calc(600px * (var(--ratio))));
+  aspect-ratio: var(--ratio);
   border-radius: 20px;
   overflow: hidden;
   background: var(--line);
@@ -408,7 +440,9 @@ h2 {
   object-fit: cover;
   pointer-events: none;
 }
-.ba-img--after { object-position: 50% 62%; }
+/* Fade between projects (opacity only) */
+.ba-slider .ba-img, .ba-slider .ba-tag { transition: opacity 250ms ease-out; }
+.ba-slider.is-switching .ba-img { opacity: 0; }
 .ba-before {
   position: absolute;
   inset: 0;
@@ -470,12 +504,118 @@ h2 {
 .ba-handle:focus-visible { outline: none; }
 .ba-handle:focus-visible .ba-knob { outline: 3px solid var(--teal); outline-offset: 3px; }
 
-/* ---------- Work grid ---------- */
+/* ---------- Work grid (6 photos: 3 across on desktop, 2 on tablet and phone) ---------- */
 .work-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
+@media (max-width: 899px) {
+  .work-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Video strip ---------- */
+.video-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 24px;
+}
+.video-title {
+  font-size: clamp(24px, 1.6vw + 16px, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.video-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+}
+.video-head { align-items: center; text-align: center; }
+.video-card { display: flex; flex-direction: column; gap: 10px; }
+.video-card figcaption { font-size: 14px; font-weight: 500; }
+.video-frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--tint-sand);
+}
+.video-frame video,
+.video-frame noscript img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+}
+.video-tag--after { background: var(--navy); color: var(--white); }
+
+/* Play / pause button. Small in the corner while autoplaying; big and centered when
+   the visitor has asked for reduced motion and nothing plays by itself. */
+.video-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 47, 66, 0.2);
+  transition: transform 150ms ease-out;
+}
+.video-toggle:hover { transform: scale(1.06); }
+.video-toggle svg { width: 18px; height: 18px; stroke-width: 2.2; }
+.video-toggle .i-play { fill: currentColor; stroke: none; }
+.video-toggle .i-pause { display: none; }
+.video-card.is-playing .i-play { display: none; }
+.video-card.is-playing .i-pause { display: block; }
+.video-card.big-play:not(.is-playing) .video-toggle {
+  right: 50%;
+  bottom: 50%;
+  transform: translate(50%, 50%);
+  width: 64px;
+  height: 64px;
+}
+.video-card.big-play:not(.is-playing) .video-toggle:hover { transform: translate(50%, 50%) scale(1.06); }
+.video-card.big-play:not(.is-playing) .video-toggle svg { width: 26px; height: 26px; }
+
+/* Small looping clip tucked into the corner of the LVP photo */
+.feature-media { position: relative; }
+.feature-clip {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 92px;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 3px solid var(--white);
+  background: var(--tint-sand);
+  box-shadow: var(--shadow-soft);
+  pointer-events: none;
+}
+.feature-clip video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .work-item { display: flex; flex-direction: column; gap: 10px; }
 .work-item .frame { border-radius: 16px; }
 .work-item img { height: 300px; object-fit: cover; }
@@ -805,6 +945,8 @@ h2 {
   .service-card, .feature-card, .service-card svg, .icon-tile, .step-num,
   .work-item figcaption, .ba-knob { transition: none !important; translate: none !important; transform: none !important; }
   .step::before, .nav-links a::after { transition: none !important; }
+  .ba-tab, .video-toggle, .ba-slider .ba-img { transition: none !important; }
+  .ba-tab:hover { transform: none; }
 }
 
 /* ==========================================================
@@ -841,8 +983,36 @@ h2 {
   .feature-card img { height: 240px; }
   .feature-body { padding: 16px 10px 10px; }
 
-  .ba-slider { height: 380px; border-radius: 16px; }
-  .work-item img { height: 260px; }
+  .ba-slider { border-radius: 16px; }
+  .ba-tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    width: calc(100% + 40px);
+    margin: 0 -20px;
+    padding: 2px 20px;
+    scrollbar-width: none;
+  }
+  .ba-tabs::-webkit-scrollbar { display: none; }
+  .ba-tab { flex: 0 0 auto; }
+  .work-grid { gap: 12px; }
+  .work-item img { height: 180px; }
+  .work-item figcaption { font-size: 13px; line-height: 1.4; }
+
+  /* Videos become a sideways-swipe row */
+  .video-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 -20px;
+    padding: 0 20px 4px;
+    scroll-padding: 0 20px;
+    scrollbar-width: none;
+  }
+  .video-row::-webkit-scrollbar { display: none; }
+  .video-card { flex: 0 0 64%; scroll-snap-align: start; }
+  .feature-clip { width: 72px; right: 10px; bottom: 10px; border-radius: 12px; }
 
   .about-inner { gap: 32px; }
   .about-media img { height: 280px; }

@@ -88,6 +88,135 @@
   });
 
   set(50);
+
+  // Project tabs: swap the photo pair in the slider
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.ba-tab'));
+  var afterImg = slider.querySelector('.ba-img--after');
+  var beforeImg = slider.querySelector('.ba-img--before');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function fill(img, tab, side) {
+    img.loading = 'eager';
+    img.sizes = tab.dataset.sizes;
+    img.srcset = tab.dataset[side + 'Srcset'];
+    img.src = tab.dataset[side + 'Src'];
+    img.alt = tab.dataset[side + 'Alt'];
+    img.width = Number(tab.dataset.w);
+    img.height = Number(tab.dataset.h);
+  }
+
+  function select(tab, moveFocus) {
+    if (tab.getAttribute('aria-selected') === 'true') return;
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    if (moveFocus) tab.focus();
+    slider.setAttribute('aria-labelledby', tab.id);
+
+    var swap = function () {
+      fill(afterImg, tab, 'after');
+      fill(beforeImg, tab, 'before');
+      afterImg.style.objectPosition = tab.dataset.afterPosition || '';
+      slider.style.setProperty('--ratio', tab.dataset.ratio);
+      set(50);
+      var ready = [afterImg, beforeImg].map(function (img) {
+        return img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+      });
+      Promise.all(ready).then(function () { slider.classList.remove('is-switching'); });
+    };
+
+    if (reduceMotion) { swap(); return; }
+    slider.classList.add('is-switching');
+    setTimeout(swap, 250); // let the old photos fade out first
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(tab, false); });
+    tab.addEventListener('keydown', function (event) {
+      var next = null;
+      if (event.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      if (event.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (event.key === 'Home') next = tabs[0];
+      if (event.key === 'End') next = tabs[tabs.length - 1];
+      if (!next) return;
+      event.preventDefault();
+      select(next, true);
+    });
+  });
+})();
+
+// ---------- Videos: load and play only while on screen ----------
+(function () {
+  var videos = Array.prototype.slice.call(document.querySelectorAll('video[data-src]'));
+  if (!videos.length) return;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function load(video) {
+    if (!video.poster && video.dataset.poster) video.poster = video.dataset.poster;
+  }
+  function start(video) {
+    load(video);
+    if (!video.getAttribute('src')) video.src = video.dataset.src;
+    video.muted = true;
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+
+  videos.forEach(function (video) {
+    var card = video.closest('.video-card');
+    var button = card && card.querySelector('.video-toggle');
+    video.userPaused = false;
+
+    video.addEventListener('play', function () {
+      if (card) card.classList.add('is-playing');
+      if (button) button.setAttribute('aria-label', 'Pause video');
+    });
+    video.addEventListener('pause', function () {
+      if (card) card.classList.remove('is-playing');
+      if (button) button.setAttribute('aria-label', 'Play video');
+    });
+
+    if (button) {
+      if (reduceMotion) card.classList.add('big-play');
+      button.addEventListener('click', function () {
+        if (video.paused) { video.userPaused = false; start(video); }
+        else { video.userPaused = true; video.pause(); }
+      });
+    }
+  });
+
+  if (!('IntersectionObserver' in window)) {
+    videos.forEach(load);
+    return;
+  }
+
+  // Fetch the poster image a little before the video scrolls into view
+  var nearby = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      load(entry.target);
+      nearby.unobserve(entry.target);
+    });
+  }, { rootMargin: '300px 0px' });
+
+  // Play while at least half on screen; pause once it leaves
+  var onScreen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var video = entry.target;
+      if (entry.isIntersecting) {
+        if (!reduceMotion && !video.userPaused) start(video);
+      } else if (!video.paused) {
+        video.pause();
+      }
+    });
+  }, { threshold: 0.5 });
+
+  videos.forEach(function (video) {
+    nearby.observe(video);
+    onScreen.observe(video);
+  });
 })();
 
 // ---------- Estimate form ----------
