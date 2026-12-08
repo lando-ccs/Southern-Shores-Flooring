@@ -415,6 +415,30 @@ h2 {
 .ba-tab[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); }
 
 .ba-hint { font-size: 13px; color: var(--muted); }
+.ba-views { display: none; gap: 4px; margin-top: -6px; }
+.js .ba-views { display: flex; }
+.js .ba-views[hidden], .ba-view[hidden] { display: none; }
+.ba-view {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.ba-view::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--field-border);
+  transition: transform 200ms ease;
+}
+.ba-view:hover::before { transform: scale(1.2); }
+.ba-view[aria-pressed="true"]::before { background: var(--navy); transform: scale(1.2); }
+.ba-view:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 50%; }
 
 /* The frame takes the shape of the chosen photos (4:3 or 3:4), up to 600px tall.
    Both photos in a pair have the same shape, so they crop the same way and line up. */
@@ -945,7 +969,7 @@ h2 {
   .service-card, .feature-card, .service-card svg, .icon-tile, .step-num,
   .work-item figcaption, .ba-knob { transition: none !important; translate: none !important; transform: none !important; }
   .step::before, .nav-links a::after { transition: none !important; }
-  .ba-tab, .video-toggle, .ba-slider .ba-img { transition: none !important; }
+  .ba-tab, .video-toggle, .ba-slider .ba-img, .ba-view::before { transition: none !important; }
   .ba-tab:hover { transform: none; }
 }
 

@@ -261,41 +261,14 @@
 
       <!-- Before/after projects. Each tab carries its photos; script.js swaps them into the slider. -->
       <div class="ba-wrap" data-reveal>
-        <div class="ba-tabs" role="tablist" aria-label="Choose a project">
-          <button type="button" class="ba-tab" role="tab" aria-selected="true" aria-controls="ba-slider" id="ba-tab-1"
-            data-ratio="4 / 3" data-sizes="(min-width: 860px) 800px, 100vw" data-w="1600" data-h="1200"
-            data-before-src="images/bath-vanity-before-lg.webp" data-before-srcset="images/bath-vanity-before-sm.webp 900w, images/bath-vanity-before-lg.webp 1600w"
-            data-before-alt="Bathroom with a white vanity and a bare, stained subfloor before new flooring"
-            data-after-src="images/bath-vanity-after-lg.webp" data-after-srcset="images/bath-vanity-after-sm.webp 900w, images/bath-vanity-after-lg.webp 1600w"
-            data-after-alt="Same bathroom vanity with new dark wood-look LVP flooring">Bathroom vanity</button>
-          <button type="button" class="ba-tab" role="tab" aria-selected="false" aria-controls="ba-slider" id="ba-tab-2" tabindex="-1"
-            data-ratio="4 / 3" data-sizes="(min-width: 860px) 800px, 100vw" data-w="1600" data-h="1200"
-            data-before-src="images/kitchen-island-before-lg.webp" data-before-srcset="images/kitchen-island-before-sm.webp 900w, images/kitchen-island-before-lg.webp 1600w"
-            data-before-alt="Kitchen island and cabinets on a bare concrete subfloor before new flooring"
-            data-after-src="images/kitchen-island-after-lg.webp" data-after-srcset="images/kitchen-island-after-sm.webp 900w, images/kitchen-island-after-lg.webp 1600w"
-            data-after-alt="Same kitchen island with new dark wood-look LVP flooring">Kitchen island</button>
-          <button type="button" class="ba-tab" role="tab" aria-selected="false" aria-controls="ba-slider" id="ba-tab-3" tabindex="-1"
-            data-ratio="3 / 4" data-sizes="(min-width: 520px) 450px, 100vw" data-w="1200" data-h="1600"
-            data-before-src="images/kitchen-wide-before-lg.webp" data-before-srcset="images/kitchen-wide-before-sm.webp 675w, images/kitchen-wide-before-lg.webp 1200w"
-            data-before-alt="Open kitchen and living area with stripped, patchy old flooring before new flooring"
-            data-after-src="images/kitchen-wide-after-lg.webp" data-after-srcset="images/kitchen-wide-after-sm.webp 675w, images/kitchen-wide-after-lg.webp 1200w"
-            data-after-alt="Same kitchen and living area with new dark wood-look LVP throughout">Kitchen</button>
-          <button type="button" class="ba-tab" role="tab" aria-selected="false" aria-controls="ba-slider" id="ba-tab-4" tabindex="-1"
-            data-ratio="3 / 4" data-sizes="(min-width: 520px) 450px, 100vw" data-w="1200" data-h="1600"
-            data-before-src="images/bath-doorway-before-lg.webp" data-before-srcset="images/bath-doorway-before-sm.webp 675w, images/bath-doorway-before-lg.webp 1200w"
-            data-before-alt="Bathroom seen from the doorway with a bare subfloor before new flooring"
-            data-after-src="images/bath-doorway-after-lg.webp" data-after-srcset="images/bath-doorway-after-sm.webp 675w, images/bath-doorway-after-lg.webp 1200w"
-            data-after-alt="Same bathroom from the doorway with new dark wood-look LVP">Bathroom doorway</button>
-          <button type="button" class="ba-tab" role="tab" aria-selected="false" aria-controls="ba-slider" id="ba-tab-5" tabindex="-1"
-            data-ratio="4 / 3" data-sizes="(min-width: 860px) 800px, 100vw" data-w="1600" data-h="1200" data-after-position="50% 62%"
-            data-before-src="images/before-carpet-lg.webp" data-before-srcset="images/before-carpet-sm.webp 800w, images/before-carpet-lg.webp 1600w"
-            data-before-alt="Bedroom with stained, worn carpet before new flooring"
-            data-after-src="images/after-lvp-lg.webp" data-after-srcset="images/after-lvp-sm.webp 800w, images/after-lvp-lg.webp 1200w"
-            data-after-alt="Same bedroom with new gray wood-look LVP">Bedroom</button>
+        <div class="ba-tabs" role="tablist" aria-label="Choose a room">
+          <button type="button" class="ba-tab" role="tab" aria-selected="true" aria-controls="ba-slider" id="ba-tab-bath" data-room="bath">Bathroom</button>
+          <button type="button" class="ba-tab" role="tab" aria-selected="false" aria-controls="ba-slider" id="ba-tab-kitchen" data-room="kitchen" tabindex="-1">Kitchen</button>
+          <button type="button" class="ba-tab" role="tab" aria-selected="false" aria-controls="ba-slider" id="ba-tab-bedroom" data-room="bedroom" tabindex="-1">Bedroom</button>
         </div>
 
         <!-- Drag-to-compare: the "before" photo sits on top and is cut off at the handle -->
-        <figure class="ba-slider" id="ba-slider" role="tabpanel" aria-labelledby="ba-tab-1" style="--pos: 50%; --ratio: 4 / 3">
+        <figure class="ba-slider" id="ba-slider" role="tabpanel" aria-labelledby="ba-tab-bath" style="--pos: 50%; --ratio: 4 / 3">
           <img class="ba-img ba-img--after"
                src="images/bath-vanity-after-lg.webp"
                srcset="images/bath-vanity-after-sm.webp 900w, images/bath-vanity-after-lg.webp 1600w"
@@ -319,6 +292,39 @@
           </div>
           <figcaption class="visually-hidden">Drag the handle to compare the room before and after the new floor.</figcaption>
         </figure>
+        <!-- Angle dots: switch between shots of the same room -->
+        <div class="ba-views" role="group" aria-label="Choose an angle">
+          <button type="button" class="ba-view" data-room="bath" aria-label="Angle 1" aria-pressed="true"
+            data-ratio="4 / 3" data-sizes="(min-width: 860px) 800px, 100vw" data-w="1600" data-h="1200"
+            data-before-src="images/bath-vanity-before-lg.webp" data-before-srcset="images/bath-vanity-before-sm.webp 900w, images/bath-vanity-before-lg.webp 1600w"
+            data-before-alt="Bathroom with a white vanity and a bare, stained subfloor before new flooring"
+            data-after-src="images/bath-vanity-after-lg.webp" data-after-srcset="images/bath-vanity-after-sm.webp 900w, images/bath-vanity-after-lg.webp 1600w"
+            data-after-alt="Same bathroom vanity with new dark wood-look LVP flooring"></button>
+          <button type="button" class="ba-view" data-room="kitchen" aria-label="Angle 1" aria-pressed="false" hidden
+            data-ratio="4 / 3" data-sizes="(min-width: 860px) 800px, 100vw" data-w="1600" data-h="1200"
+            data-before-src="images/kitchen-island-before-lg.webp" data-before-srcset="images/kitchen-island-before-sm.webp 900w, images/kitchen-island-before-lg.webp 1600w"
+            data-before-alt="Kitchen island and cabinets on a bare concrete subfloor before new flooring"
+            data-after-src="images/kitchen-island-after-lg.webp" data-after-srcset="images/kitchen-island-after-sm.webp 900w, images/kitchen-island-after-lg.webp 1600w"
+            data-after-alt="Same kitchen island with new dark wood-look LVP flooring"></button>
+          <button type="button" class="ba-view" data-room="kitchen" aria-label="Angle 2" aria-pressed="false" hidden
+            data-ratio="3 / 4" data-sizes="(min-width: 520px) 450px, 100vw" data-w="1200" data-h="1600"
+            data-before-src="images/kitchen-wide-before-lg.webp" data-before-srcset="images/kitchen-wide-before-sm.webp 675w, images/kitchen-wide-before-lg.webp 1200w"
+            data-before-alt="Open kitchen and living area with stripped, patchy old flooring before new flooring"
+            data-after-src="images/kitchen-wide-after-lg.webp" data-after-srcset="images/kitchen-wide-after-sm.webp 675w, images/kitchen-wide-after-lg.webp 1200w"
+            data-after-alt="Same kitchen and living area with new dark wood-look LVP throughout"></button>
+          <button type="button" class="ba-view" data-room="bath" aria-label="Angle 2" aria-pressed="false"
+            data-ratio="3 / 4" data-sizes="(min-width: 520px) 450px, 100vw" data-w="1200" data-h="1600"
+            data-before-src="images/bath-doorway-before-lg.webp" data-before-srcset="images/bath-doorway-before-sm.webp 675w, images/bath-doorway-before-lg.webp 1200w"
+            data-before-alt="Bathroom seen from the doorway with a bare subfloor before new flooring"
+            data-after-src="images/bath-doorway-after-lg.webp" data-after-srcset="images/bath-doorway-after-sm.webp 675w, images/bath-doorway-after-lg.webp 1200w"
+            data-after-alt="Same bathroom from the doorway with new dark wood-look LVP"></button>
+          <button type="button" class="ba-view" data-room="bedroom" aria-label="Angle 1" aria-pressed="false" hidden
+            data-ratio="4 / 3" data-sizes="(min-width: 860px) 800px, 100vw" data-w="1600" data-h="1200" data-after-position="50% 62%"
+            data-before-src="images/before-carpet-lg.webp" data-before-srcset="images/before-carpet-sm.webp 800w, images/before-carpet-lg.webp 1600w"
+            data-before-alt="Bedroom with stained, worn carpet before new flooring"
+            data-after-src="images/after-lvp-lg.webp" data-after-srcset="images/after-lvp-sm.webp 800w, images/after-lvp-lg.webp 1200w"
+            data-after-alt="Same bedroom with new gray wood-look LVP"></button>
+        </div>
         <p class="ba-hint" aria-hidden="true">Drag the handle to compare</p>
       </div>
 

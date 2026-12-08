@@ -89,37 +89,33 @@
 
   set(50);
 
-  // Project tabs: swap the photo pair in the slider
+  // Room tabs + angle dots: swap the photo pair in the slider
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.ba-tab'));
+  var views = Array.prototype.slice.call(document.querySelectorAll('.ba-view'));
+  var viewGroup = document.querySelector('.ba-views');
   var afterImg = slider.querySelector('.ba-img--after');
   var beforeImg = slider.querySelector('.ba-img--before');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function fill(img, tab, side) {
+  function fill(img, view, side) {
     img.loading = 'eager';
-    img.sizes = tab.dataset.sizes;
-    img.srcset = tab.dataset[side + 'Srcset'];
-    img.src = tab.dataset[side + 'Src'];
-    img.alt = tab.dataset[side + 'Alt'];
-    img.width = Number(tab.dataset.w);
-    img.height = Number(tab.dataset.h);
+    img.sizes = view.dataset.sizes;
+    img.srcset = view.dataset[side + 'Srcset'];
+    img.src = view.dataset[side + 'Src'];
+    img.alt = view.dataset[side + 'Alt'];
+    img.width = Number(view.dataset.w);
+    img.height = Number(view.dataset.h);
   }
 
-  function select(tab, moveFocus) {
-    if (tab.getAttribute('aria-selected') === 'true') return;
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-    });
-    if (moveFocus) tab.focus();
-    slider.setAttribute('aria-labelledby', tab.id);
+  function show(view) {
+    if (view.getAttribute('aria-pressed') === 'true') return;
+    views.forEach(function (v) { v.setAttribute('aria-pressed', v === view ? 'true' : 'false'); });
 
     var swap = function () {
-      fill(afterImg, tab, 'after');
-      fill(beforeImg, tab, 'before');
-      afterImg.style.objectPosition = tab.dataset.afterPosition || '';
-      slider.style.setProperty('--ratio', tab.dataset.ratio);
+      fill(afterImg, view, 'after');
+      fill(beforeImg, view, 'before');
+      afterImg.style.objectPosition = view.dataset.afterPosition || '';
+      slider.style.setProperty('--ratio', view.dataset.ratio);
       set(50);
       var ready = [afterImg, beforeImg].map(function (img) {
         return img.decode ? img.decode().catch(function () {}) : Promise.resolve();
@@ -132,8 +128,28 @@
     setTimeout(swap, 250); // let the old photos fade out first
   }
 
+  function selectRoom(tab, moveFocus) {
+    if (tab.getAttribute('aria-selected') === 'true') return;
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    if (moveFocus) tab.focus();
+    slider.setAttribute('aria-labelledby', tab.id);
+
+    var mine = views.filter(function (v) { return v.dataset.room === tab.dataset.room; });
+    views.forEach(function (v) { v.hidden = mine.indexOf(v) === -1; });
+    if (viewGroup) viewGroup.hidden = mine.length < 2; // no dots for a room with one shot
+    if (mine.length) show(mine[0]);
+  }
+
+  views.forEach(function (view) {
+    view.addEventListener('click', function () { show(view); });
+  });
+
   tabs.forEach(function (tab, i) {
-    tab.addEventListener('click', function () { select(tab, false); });
+    tab.addEventListener('click', function () { selectRoom(tab, false); });
     tab.addEventListener('keydown', function (event) {
       var next = null;
       if (event.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
@@ -142,7 +158,7 @@
       if (event.key === 'End') next = tabs[tabs.length - 1];
       if (!next) return;
       event.preventDefault();
-      select(next, true);
+      selectRoom(next, true);
     });
   });
 })();
