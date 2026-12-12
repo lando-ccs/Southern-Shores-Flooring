@@ -164,6 +164,7 @@
 
   var startTab = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0];
   if (startTab) current = views.filter(function (v) { return v.dataset.room === startTab.dataset.room; });
+  if (pager) pager.hidden = current.length < 2;
 
   tabs.forEach(function (tab, i) {
     tab.addEventListener('click', function () { selectRoom(tab, false); });
