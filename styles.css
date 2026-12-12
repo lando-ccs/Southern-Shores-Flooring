@@ -274,7 +274,7 @@ h2 {
 
 .hero-media { flex: 1 1 440px; min-width: 0; position: relative; }
 .hero-frame { border-radius: 28px; }
-.hero-img { width: 100%; height: 540px; object-fit: cover; }
+.hero-img { width: 100%; height: 540px; object-fit: cover; object-position: center 60%; }
 .photo-card {
   position: absolute;
   left: 20px;
@@ -336,7 +336,10 @@ h2 {
   gap: 4px;
 }
 .feature-card .frame { border-radius: 16px; }
-.feature-card img { height: 280px; object-fit: cover; }
+/* Photo grows to fill the card when the cards beside it are taller */
+.feature-media { flex: 1 1 auto; display: flex; flex-direction: column; }
+.feature-media .frame { flex: 1 1 auto; min-height: 280px; position: relative; }
+.feature-media .frame img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
 .feature-body { padding: 20px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
 .feature-title { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .feature-title h3 { font-size: 24px; letter-spacing: -0.01em; }
@@ -353,7 +356,7 @@ h2 {
   flex: 1 1 420px;
   min-width: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 .service-card {
@@ -368,6 +371,19 @@ h2 {
 .service-card svg { width: 26px; height: 26px; color: var(--teal); }
 .service-card h3 { margin-top: 4px; font-size: 18px; }
 .service-card p { font-size: 14px; }
+/* Tile card carries a job photo, framed like the LVP card. On wider screens it
+   takes the whole right column and the other three cards stack beside it. */
+.service-card--photo { padding: 12px; gap: 4px; }
+.service-card--photo .frame { border-radius: 14px; flex: 1 1 auto; min-height: 220px; position: relative; }
+.service-card--photo img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: center 70%; }
+.service-card-body { padding: 14px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+@media (min-width: 560px) {
+  .service-card--photo { grid-column: 2; grid-row: 1 / span 3; }
+}
+@media (max-width: 559px) {
+  .service-grid { grid-template-columns: 1fr; }
+  .service-card--photo .frame { min-height: 260px; }
+}
 
 /* ---------- Process ---------- */
 .steps {
@@ -552,10 +568,10 @@ h2 {
 }
 .video-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
   width: 100%;
-  max-width: 960px;
+  max-width: 1040px;
   margin-inline: auto;
 }
 .video-head { align-items: center; text-align: center; }
@@ -1004,7 +1020,7 @@ h2 {
   .pain-inner { padding-top: 56px; padding-bottom: 56px; gap: 28px; }
   .pain-grid { gap: 28px; }
 
-  .feature-card img { height: 240px; }
+  .feature-media .frame { min-height: 240px; }
   .feature-body { padding: 16px 10px 10px; }
 
   .ba-slider { border-radius: 16px; }

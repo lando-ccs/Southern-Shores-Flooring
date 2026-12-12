@@ -95,6 +95,8 @@
   var viewGroup = document.querySelector('.ba-views');
   var afterImg = slider.querySelector('.ba-img--after');
   var beforeImg = slider.querySelector('.ba-img--before');
+  var afterTag = slider.querySelector('.ba-tag--after');
+  var defaultTag = afterTag ? afterTag.textContent : '';
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function fill(img, view, side) {
@@ -115,6 +117,7 @@
       fill(afterImg, view, 'after');
       fill(beforeImg, view, 'before');
       afterImg.style.objectPosition = view.dataset.afterPosition || '';
+      if (afterTag) afterTag.textContent = view.dataset.tag || defaultTag;
       slider.style.setProperty('--ratio', view.dataset.ratio);
       set(50);
       var ready = [afterImg, beforeImg].map(function (img) {
