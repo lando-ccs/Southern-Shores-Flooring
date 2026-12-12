@@ -431,12 +431,41 @@ h2 {
 .ba-tab[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); }
 
 .ba-hint { font-size: 13px; color: var(--muted); }
-.ba-views { display: none; gap: 4px; margin-top: -6px; }
-.js .ba-views { display: flex; }
-.js .ba-views[hidden], .ba-view[hidden] { display: none; }
+/* Photo switcher under the slider: ‹  ● ○  › */
+.ba-pager {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-top: -4px;
+  padding: 4px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.js .ba-pager { display: flex; }
+.js .ba-pager[hidden] { display: none; }
+.ba-pager-middle { display: flex; align-items: center; padding: 0 2px; }
+.ba-step {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 50%;
+  background: var(--teal);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 150ms ease-out;
+}
+.ba-step svg { width: 20px; height: 20px; stroke-width: 2.2; }
+.ba-step:hover { transform: scale(1.06); }
+.ba-step:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.ba-views { display: flex; gap: 0; }
+.ba-view[hidden] { display: none; }
 .ba-view {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 32px;
   padding: 0;
   border: 0;
   background: none;
@@ -449,11 +478,11 @@ h2 {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--field-border);
+  background: #B8AD9C;
   transition: transform 200ms ease;
 }
 .ba-view:hover::before { transform: scale(1.2); }
-.ba-view[aria-pressed="true"]::before { background: var(--navy); transform: scale(1.2); }
+.ba-view[aria-pressed="true"]::before { background: var(--navy); transform: scale(1.25); }
 .ba-view:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 50%; }
 
 /* The frame takes the shape of the chosen photos (4:3 or 3:4), up to 600px tall.
@@ -568,10 +597,10 @@ h2 {
 }
 .video-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   width: 100%;
-  max-width: 1040px;
+  max-width: 960px;
   margin-inline: auto;
 }
 .video-head { align-items: center; text-align: center; }
@@ -985,7 +1014,8 @@ h2 {
   .service-card, .feature-card, .service-card svg, .icon-tile, .step-num,
   .work-item figcaption, .ba-knob { transition: none !important; translate: none !important; transform: none !important; }
   .step::before, .nav-links a::after { transition: none !important; }
-  .ba-tab, .video-toggle, .ba-slider .ba-img, .ba-view::before { transition: none !important; }
+  .ba-tab, .video-toggle, .ba-slider .ba-img, .ba-view::before, .ba-step { transition: none !important; }
+  .ba-step:hover { transform: none; }
   .ba-tab:hover { transform: none; }
 }
 

@@ -92,7 +92,9 @@
   // Room tabs + angle dots: swap the photo pair in the slider
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.ba-tab'));
   var views = Array.prototype.slice.call(document.querySelectorAll('.ba-view'));
-  var viewGroup = document.querySelector('.ba-views');
+  var pager = document.querySelector('.ba-pager');
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.ba-step'));
+  var current = []; // the shots of the room on screen
   var afterImg = slider.querySelector('.ba-img--after');
   var beforeImg = slider.querySelector('.ba-img--before');
   var afterTag = slider.querySelector('.ba-tag--after');
@@ -141,15 +143,27 @@
     if (moveFocus) tab.focus();
     slider.setAttribute('aria-labelledby', tab.id);
 
-    var mine = views.filter(function (v) { return v.dataset.room === tab.dataset.room; });
-    views.forEach(function (v) { v.hidden = mine.indexOf(v) === -1; });
-    if (viewGroup) viewGroup.hidden = mine.length < 2; // no dots for a room with one shot
-    if (mine.length) show(mine[0]);
+    current = views.filter(function (v) { return v.dataset.room === tab.dataset.room; });
+    views.forEach(function (v) { v.hidden = current.indexOf(v) === -1; });
+    if (pager) pager.hidden = current.length < 2; // no switcher for a room with one shot
+    if (current.length) show(current[0]);
   }
 
   views.forEach(function (view) {
     view.addEventListener('click', function () { show(view); });
   });
+
+  // Arrows step through the room's shots and wrap around
+  steps.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var at = current.findIndex(function (v) { return v.getAttribute('aria-pressed') === 'true'; });
+      var next = (at + Number(button.dataset.step) + current.length) % current.length;
+      show(current[next]);
+    });
+  });
+
+  var startTab = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0];
+  if (startTab) current = views.filter(function (v) { return v.dataset.room === startTab.dataset.room; });
 
   tabs.forEach(function (tab, i) {
     tab.addEventListener('click', function () { selectRoom(tab, false); });

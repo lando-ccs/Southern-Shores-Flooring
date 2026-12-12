@@ -302,44 +302,50 @@
           </div>
           <figcaption class="visually-hidden">Drag the handle to compare the room before and after the new floor.</figcaption>
         </figure>
-        <!-- Angle dots: switch between shots of the same room -->
-        <div class="ba-views" role="group" aria-label="Choose an angle">
-          <button type="button" class="ba-view" data-room="bath" aria-label="Angle 1" aria-pressed="true"
+        <!-- Photo switcher: arrows + dots for rooms with more than one shot -->
+        <div class="ba-pager">
+          <button type="button" class="ba-step" data-step="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          <div class="ba-pager-middle">
+        <div class="ba-views" role="group" aria-label="Choose a photo">
+          <button type="button" class="ba-view" data-room="bath" aria-label="Photo 1" aria-pressed="true"
             data-ratio="4 / 3" data-sizes="(min-width: 860px) 800px, 100vw" data-w="1600" data-h="1200"
             data-before-src="images/bath-vanity-before-lg.webp" data-before-srcset="images/bath-vanity-before-sm.webp 900w, images/bath-vanity-before-lg.webp 1600w"
             data-before-alt="Bathroom with a white vanity and a bare, stained subfloor before new flooring"
             data-after-src="images/bath-vanity-after-lg.webp" data-after-srcset="images/bath-vanity-after-sm.webp 900w, images/bath-vanity-after-lg.webp 1600w"
             data-after-alt="Same bathroom vanity with new dark wood-look LVP flooring"></button>
-          <button type="button" class="ba-view" data-room="kitchen" aria-label="Angle 1" aria-pressed="false" hidden
+          <button type="button" class="ba-view" data-room="kitchen" aria-label="Photo 1" aria-pressed="false" hidden
             data-ratio="4 / 3" data-sizes="(min-width: 860px) 800px, 100vw" data-w="1600" data-h="1200"
             data-before-src="images/kitchen-island-before-lg.webp" data-before-srcset="images/kitchen-island-before-sm.webp 900w, images/kitchen-island-before-lg.webp 1600w"
             data-before-alt="Kitchen island and cabinets on a bare concrete subfloor before new flooring"
             data-after-src="images/kitchen-island-after-lg.webp" data-after-srcset="images/kitchen-island-after-sm.webp 900w, images/kitchen-island-after-lg.webp 1600w"
             data-after-alt="Same kitchen island with new dark wood-look LVP flooring"></button>
-          <button type="button" class="ba-view" data-room="kitchen" aria-label="Angle 2" aria-pressed="false" hidden
+          <button type="button" class="ba-view" data-room="kitchen" aria-label="Photo 2" aria-pressed="false" hidden
             data-ratio="3 / 4" data-sizes="(min-width: 520px) 450px, 100vw" data-w="1200" data-h="1600"
             data-before-src="images/kitchen-wide-before-lg.webp" data-before-srcset="images/kitchen-wide-before-sm.webp 675w, images/kitchen-wide-before-lg.webp 1200w"
             data-before-alt="Open kitchen and living area with stripped, patchy old flooring before new flooring"
             data-after-src="images/kitchen-wide-after-lg.webp" data-after-srcset="images/kitchen-wide-after-sm.webp 675w, images/kitchen-wide-after-lg.webp 1200w"
             data-after-alt="Same kitchen and living area with new dark wood-look LVP throughout"></button>
-          <button type="button" class="ba-view" data-room="bath" aria-label="Angle 2" aria-pressed="false"
+          <button type="button" class="ba-view" data-room="bath" aria-label="Photo 2" aria-pressed="false"
             data-ratio="3 / 4" data-sizes="(min-width: 520px) 450px, 100vw" data-w="1200" data-h="1600"
             data-before-src="images/bath-doorway-before-lg.webp" data-before-srcset="images/bath-doorway-before-sm.webp 675w, images/bath-doorway-before-lg.webp 1200w"
             data-before-alt="Bathroom seen from the doorway with a bare subfloor before new flooring"
             data-after-src="images/bath-doorway-after-lg.webp" data-after-srcset="images/bath-doorway-after-sm.webp 675w, images/bath-doorway-after-lg.webp 1200w"
             data-after-alt="Same bathroom from the doorway with new dark wood-look LVP"></button>
-          <button type="button" class="ba-view" data-room="shower" aria-label="Angle 1" aria-pressed="false" hidden
+          <button type="button" class="ba-view" data-room="shower" aria-label="Photo 1" aria-pressed="false" hidden
             data-ratio="3 / 4" data-sizes="(min-width: 520px) 450px, 100vw" data-w="1200" data-h="1600" data-tag="After · Tile"
             data-before-src="images/shower-entry-before-lg.webp" data-before-srcset="images/shower-entry-before-sm.webp 675w, images/shower-entry-before-lg.webp 1200w"
             data-before-alt="Walk-in shower with red waterproofing membrane on the walls before tile"
             data-after-src="images/shower-entry-after-lg.webp" data-after-srcset="images/shower-entry-after-sm.webp 675w, images/shower-entry-after-lg.webp 1086w"
             data-after-alt="Same shower finished with large porcelain wall tile, mosaic floor and a built-in bench"></button>
-          <button type="button" class="ba-view" data-room="bedroom" aria-label="Angle 1" aria-pressed="false" hidden
+          <button type="button" class="ba-view" data-room="bedroom" aria-label="Photo 1" aria-pressed="false" hidden
             data-ratio="4 / 3" data-sizes="(min-width: 860px) 800px, 100vw" data-w="1600" data-h="1200" data-after-position="50% 62%"
             data-before-src="images/before-carpet-lg.webp" data-before-srcset="images/before-carpet-sm.webp 800w, images/before-carpet-lg.webp 1600w"
             data-before-alt="Bedroom with stained, worn carpet before new flooring"
             data-after-src="images/after-lvp-lg.webp" data-after-srcset="images/after-lvp-sm.webp 800w, images/after-lvp-lg.webp 1200w"
             data-after-alt="Same bedroom with new gray wood-look LVP"></button>
+        </div>
+          </div>
+          <button type="button" class="ba-step" data-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
         </div>
         <p class="ba-hint" aria-hidden="true">Drag the handle to compare</p>
       </div>
@@ -392,26 +398,6 @@
         <div class="video-row" data-reveal-group>
           <figure class="video-card" data-reveal>
             <div class="video-frame">
-              <video muted playsinline loop preload="none" data-src="videos/bath-reveal-before.mp4" data-poster="videos/bath-reveal-before-poster.jpg"
-                     width="720" height="1280" aria-label="Video: opening the bathroom door onto the bare, stripped floor before the install"></video>
-              <noscript><img src="videos/bath-reveal-before-poster.jpg" width="720" height="1280" alt="Bathroom with a bare, stripped floor before the install"></noscript>
-              <span class="video-tag">Before</span>
-              <button type="button" class="video-toggle" aria-label="Play video"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
-            </div>
-            <figcaption>Bathroom, stripped to the subfloor</figcaption>
-          </figure>
-          <figure class="video-card" data-reveal>
-            <div class="video-frame">
-              <video muted playsinline loop preload="none" data-src="videos/bath-reveal-after.mp4" data-poster="videos/bath-reveal-after-poster.jpg"
-                     width="720" height="1280" aria-label="Video: the same bathroom door opening onto the new dark wood-look LVP"></video>
-              <noscript><img src="videos/bath-reveal-after-poster.jpg" width="720" height="1280" alt="Same bathroom with new dark wood-look LVP"></noscript>
-              <span class="video-tag video-tag--after">After</span>
-              <button type="button" class="video-toggle" aria-label="Play video"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
-            </div>
-            <figcaption>Same door, new LVP</figcaption>
-          </figure>
-          <figure class="video-card" data-reveal>
-            <div class="video-frame">
               <video muted playsinline loop preload="none" data-src="videos/kitchen-walkthrough.mp4" data-poster="videos/kitchen-walkthrough-poster.jpg"
                      width="720" height="1280" aria-label="Video: walking from the hallway into the finished kitchen with new dark wood-look LVP"></video>
               <noscript><img src="videos/kitchen-walkthrough-poster.jpg" width="720" height="1280" alt="Finished kitchen with new dark wood-look LVP"></noscript>
@@ -429,6 +415,16 @@
               <button type="button" class="video-toggle" aria-label="Play video"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
             </div>
             <figcaption>Finished walk-in shower</figcaption>
+          </figure>
+          <figure class="video-card" data-reveal>
+            <div class="video-frame">
+              <video muted playsinline loop preload="none" data-src="videos/bath-reveal-after.mp4" data-poster="videos/bath-reveal-after-poster.jpg"
+                     width="720" height="1280" aria-label="Video: the bathroom door opening onto new dark wood-look LVP"></video>
+              <noscript><img src="videos/bath-reveal-after-poster.jpg" width="720" height="1280" alt="Bathroom with new dark wood-look LVP"></noscript>
+              <span class="video-tag video-tag--after">Bathroom</span>
+              <button type="button" class="video-toggle" aria-label="Play video"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+            </div>
+            <figcaption>Bathroom with new LVP</figcaption>
           </figure>
         </div>
       </div>
